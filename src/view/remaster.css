@@ -1,0 +1,225 @@
+.model-art {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+.model-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+.shell {
+  background: radial-gradient(ellipse at 50% 0, #fffdf5, transparent 70%), #f2e9d5;
+}
+.page-head {
+  padding-bottom: 17px;
+  border-bottom: 1px solid #b9995e66;
+}
+.hero-top {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #b9995e66;
+}
+.hero .hero-copy {
+  padding-top: 5px;
+}
+.hero h1 {
+  color: #234c40;
+  letter-spacing: -0.065em;
+  text-shadow: 0 2px #fff9e9;
+}
+.hero .eyebrow {
+  color: #85672e;
+}
+.hero [data-stage-slot] {
+  max-width: 780px;
+  height: clamp(245px, 32vw, 330px);
+  border-radius: 18px;
+  border: 1px solid #a98b51;
+  box-shadow:
+    0 0 0 4px #fff8e5,
+    0 0 0 5px #bba36e80,
+    0 15px 35px #32463720;
+}
+.hero [data-stage-slot] .drive-stage {
+  border-radius: 16px;
+  background-position: center 62%;
+}
+.hero-actions .primary {
+  background: linear-gradient(180deg, #356a53, #234d3e);
+  color: #fff3cf;
+  border-color: #1c3b31;
+  box-shadow:
+    inset 0 0 0 2px #d6b67470,
+    0 4px #162f27;
+}
+.hero-actions .primary svg {
+  filter: brightness(0) invert(1);
+}
+.route-intro > .model-art {
+  width: 66px;
+  height: 106px;
+  flex: none;
+}
+.routes {
+  background-image: linear-gradient(#f5ecdab8, #f5ecdac9), var(--art-map);
+  background-position: center;
+  border-color: #b99e6f;
+  border-radius: 15px;
+  padding: 16px;
+}
+.route {
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  min-height: 118px;
+  padding: 15px 14px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #fffaf0fc, #f9f0deed);
+  border-left-width: 4px;
+  box-shadow:
+    inset 0 0 0 2px #fffdf5,
+    0 4px 10px #5f4d2c17;
+}
+.route-token,
+.route-token > .model-art {
+  width: 60px;
+  height: 67px;
+}
+.route-token > .model-art {
+  filter: drop-shadow(0 3px 2px #4d3c2f24);
+}
+.route[data-route="basic"] {
+  --route-color: #3b6588;
+}
+.route[data-route="full"] {
+  --route-color: #b68336;
+}
+.route[data-route="mixed"] {
+  --route-color: #355664;
+}
+.route-stars {
+  min-width: 55px;
+  padding-left: 10px;
+}
+.route:disabled {
+  opacity: 0.7;
+}
+.run {
+  background: radial-gradient(ellipse at 50% 0, #fff9e9, transparent 80%), #efe6d2;
+}
+.stage-slot {
+  border-radius: 15px;
+  border-color: #a48b58;
+  box-shadow:
+    0 5px 14px #51462e1f,
+    inset 0 0 0 3px #fff8e9;
+}
+.ticket {
+  grid-template-columns: minmax(64px, 17%) minmax(0, 1fr) minmax(60px, 21%);
+}
+.ticket-stripe {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: 9px 4px 9px 8px;
+}
+.ticket-model {
+  width: 87px;
+  height: 57px;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 2px 1px #30291b2b);
+}
+.ticket-kind {
+  color: #685532;
+}
+.ticket-stub small {
+  color: #685532;
+}
+.notebook-intro {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.notebook-intro .notice {
+  flex: 1;
+}
+.notebook-cover {
+  width: 80px;
+  height: 106px;
+  flex: none;
+  filter: drop-shadow(0 5px 3px #50432929);
+}
+.result > .model-art {
+  width: 112px;
+  height: 165px;
+  filter: drop-shadow(0 6px 3px #3e392120);
+}
+.result-stamp > .model-art {
+  width: 37px;
+  height: 57px;
+}
+.popo-intro > .model-art {
+  width: 70px;
+  height: 112px;
+  flex: none;
+}
+.ruler-art {
+  width: 100%;
+  max-height: 106px;
+  margin: 7px auto 20px;
+  filter: drop-shadow(0 4px 2px #54432624);
+}
+.model-art[data-asset="notebook"].model-icon {
+  object-fit: contain;
+}
+.drive-stage .stage-popover .model-art {
+  height: 67px;
+  width: 100%;
+  object-position: center top;
+}
+@media (max-width: 380px) {
+  .route {
+    grid-template-columns: 43px minmax(0, 1fr) 53px;
+    padding: 12px 8px;
+    gap: 8px;
+  }
+  .route-token,
+  .route-token > .model-art {
+    width: 43px;
+    height: 52px;
+  }
+  .route strong {
+    font-size: 1rem;
+  }
+  .route-stars {
+    min-width: 0;
+    padding-left: 5px;
+    font-size: 1rem;
+  }
+  .routes {
+    padding: 12px 7px;
+  }
+  .ticket {
+    grid-template-columns: 59px minmax(0, 1fr) 61px;
+  }
+  .ticket-stripe {
+    padding-left: 6px;
+  }
+  .ticket-model {
+    width: 53px;
+  }
+  .notebook-intro {
+    gap: 10px;
+  }
+  .notebook-cover {
+    width: 60px;
+  }
+}
+@media (max-height: 650px) {
+  .hero [data-stage-slot] {
+    height: 210px;
+  }
+  .ticket-model {
+    height: 43px;
+  }
+}

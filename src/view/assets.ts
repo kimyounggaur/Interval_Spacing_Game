@@ -1,4 +1,4 @@
-/** Original Brass Railway component assets, created for Interval Station. */
+/** Railway UI artwork and sprites rendered from the project's 3D models. */
 export type PopoExpression = "default" | "happy" | "curious" | "counting";
 export type IconName =
   | "sound"
@@ -12,11 +12,36 @@ export type IconName =
   | "close"
   | "train"
   | "star";
-const sources = import.meta.glob<string>("../assets/railway/vector/*.svg", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-});
+const sources = import.meta.glob<string>(
+  [
+    "../assets/railway/vector/*.svg",
+    "!../assets/railway/vector/popo-*.svg",
+    "!../assets/railway/vector/route-*.svg",
+    "!../assets/railway/vector/locomotive-*.svg",
+  ],
+  { eager: true, query: "?raw", import: "default" },
+);
+const rendered: Record<string, string> = {
+  "popo-default": "popo-default",
+  "popo-happy": "popo-happy",
+  "popo-curious": "popo-curious",
+  "popo-counting": "popo-counting",
+  "route-intro": "route-intro",
+  "route-basic": "route-basic",
+  "route-full": "route-full",
+  "route-ear": "route-ear",
+  "route-mixed": "route-mixed",
+  "locomotive-right": "steam-locomotive",
+  "locomotive-left": "steam-locomotive",
+  notebook: "notebook",
+  ruler: "ruler",
+  "icon-notebook": "notebook",
+  "stamp-full": "stamp-full",
+  "stamp-half": "stamp-half",
+};
+export function renderedArt(name: string, className = ""): string {
+  return `<img class="model-art ${className}" src="/art/3d/${name}.webp" alt="" aria-hidden="true" draggable="false" decoding="async" data-asset="${name}">`;
+}
 let instance = 0;
 const dataUrls = new Map<string, string>();
 function source(name: string): string {
@@ -35,6 +60,7 @@ function decorative(raw: string, name: string, prefix: string): string {
 }
 /** Inline, namespaced decoration. All musical labels stay in the theory-driven UI. */
 export function railSvg(name: string): string {
+  if (rendered[name]) return renderedArt(rendered[name]);
   return decorative(source(name), name, `rail-${instance++}-`);
 }
 /** Encoded SVG skin for CSS; stretch is reserved for resizable ticket/button frames. */
@@ -65,6 +91,11 @@ const ICONS: Record<IconName, string> = {
   star: "star-filled",
 };
 export function svgIcon(name: IconName, size = 22): string {
+  if (rendered[ICONS[name]])
+    return renderedArt(rendered[ICONS[name]]!, "model-icon").replace(
+      "<img ",
+      `<img width="${size}" height="${size}" `,
+    );
   return railSvg(ICONS[name])
     .replace(/\bwidth="[^"]+"/, `width="${size}"`)
     .replace(/\bheight="[^"]+"/, `height="${size}"`);

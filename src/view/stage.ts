@@ -11,13 +11,6 @@ import {
 import type { Ticket } from "../game/generator";
 import type { Phase, Route } from "../game/types";
 import { ART } from "../assets/railway/art";
-import locomotiveArt from "../assets/railway/vector/locomotive-right.svg?raw";
-import naturalArt from "../assets/railway/vector/station-natural.svg?raw";
-import centralArt from "../assets/railway/vector/station-central.svg?raw";
-import tunnelArt from "../assets/railway/vector/tunnel-black.svg?raw";
-import flagArt from "../assets/railway/vector/destination-flag.svg?raw";
-import leftBufferArt from "../assets/railway/vector/buffer-left.svg?raw";
-import rightBufferArt from "../assets/railway/vector/buffer-right.svg?raw";
 import { popoSvg } from "./assets";
 import "./stage.css";
 
@@ -57,27 +50,19 @@ function el<K extends keyof SVGElementTagNameMap>(
   return node;
 }
 
-// Mount the supplied artwork once. IDs stay local to the stage, and repeated
-// stations reuse symbols instead of duplicating hundreds of drawing nodes.
-function mountArtwork(raw: string, parent: SVGElement, prefix: string): void {
-  parent.innerHTML = raw
-    .slice(raw.indexOf(">") + 1, raw.lastIndexOf("</svg>"))
-    .replace(/<title\b[^>]*>[\s\S]*?<\/title>/g, "")
-    .replace(/id="([^"]+)"/g, `id="${prefix}-$1"`)
-    .replace(/url\(#([^)]+)\)/g, `url(#${prefix}-$1)`);
-}
-function artSymbol(raw: string, defs: SVGDefsElement, id: string): string {
-  const node = el(
-    "symbol",
-    {
-      id,
-      viewBox: raw.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 64 80",
-      preserveAspectRatio: "none",
-    },
-    defs,
-  );
-  mountArtwork(raw, node, id);
-  return `#${id}`;
+// The pitch board keeps its data-driven labels above the rendered 3D artwork.
+const STATION_ART = {
+  natural: "/art/3d/station-natural.webp",
+  central: "/art/3d/station-central.webp",
+  tunnel: "/art/3d/tunnel.webp",
+} as const;
+
+function sprite(
+  source: string,
+  values: Record<string, number | string>,
+  parent: SVGElement,
+): SVGImageElement {
+  return el("image", { href: source, preserveAspectRatio: "xMidYMax meet", ...values }, parent);
 }
 
 export function buildStage(host: HTMLElement): {
@@ -92,12 +77,6 @@ export function buildStage(host: HTMLElement): {
   const svg = document.createElementNS(NS, "svg");
   attrs(svg, { "aria-hidden": "true", focusable: "false", id: "stage-svg" });
   host.append(svg);
-  const defs = el("defs", {}, svg);
-  const stationSymbols = {
-    natural: artSymbol(naturalArt, defs, "stage-station-natural"),
-    central: artSymbol(centralArt, defs, "stage-station-central"),
-    tunnel: artSymbol(tunnelArt, defs, "stage-tunnel-black"),
-  };
   const legend = el("text", { x: 12, y: 22, class: "stage-legend" }, svg);
   const world = el("g", { id: "stage-world", class: "stage-world" }, svg);
   const railG = el("g", {}, world);
@@ -107,7 +86,7 @@ export function buildStage(host: HTMLElement): {
   const rails = [el("rect", { fill: "#6b5138" }, railG), el("rect", { fill: "#a28c6c" }, railG)];
   const tiles: SVGRectElement[] = [];
   const names: SVGTextElement[] = [];
-  const stationArt: SVGUseElement[] = [];
+  const stationArt: SVGImageElement[] = [];
   const badges: SVGGElement[] = [];
   const hops: SVGGElement[] = [];
   const sleepers: SVGRectElement[] = [];
@@ -126,16 +105,11 @@ export function buildStage(host: HTMLElement): {
       ),
     );
     stationArt.push(
-      el(
-        "use",
+      sprite(
+        i === 12 ? STATION_ART.central : white ? STATION_ART.natural : STATION_ART.tunnel,
         {
-          href:
-            i === 12
-              ? stationSymbols.central
-              : white
-                ? stationSymbols.natural
-                : stationSymbols.tunnel,
           "data-asset": i === 12 ? "station-central" : white ? "station-natural" : "tunnel-black",
+          "data-render": "3d",
           class: "station-art",
         },
         tileG,
@@ -161,31 +135,43 @@ export function buildStage(host: HTMLElement): {
     el("g", { "data-asset": "buffer-left" }, world),
     el("g", { "data-asset": "buffer-right" }, world),
   ];
-  mountArtwork(leftBufferArt, buffers[0]!, "stage-buffer-left");
-  mountArtwork(rightBufferArt, buffers[1]!, "stage-buffer-right");
+  buffers.forEach((buffer, index) => {
+    sprite(
+      "/art/3d/rail-buffer-stop.webp",
+      { x: -13, y: -20, width: 26, height: 23, transform: index ? "" : "scale(-1 1)" },
+      buffer,
+    );
+  });
   const flag = el(
     "g",
     { class: "stage-flag", id: "stage-flag", "data-asset": "destination-flag" },
     world,
   );
-  const flagDrawing = el("g", { transform: "translate(-4 -51) scale(.64)" }, flag);
-  mountArtwork(flagArt, flagDrawing, "stage-destination-flag");
+  sprite("/art/3d/destination-pennant.webp", { x: -2, y: -59, width: 29, height: 55 }, flag);
   const train = el("g", { id: "train", class: "stage-train", "data-testid": "train" }, world);
   const body = el("g", { id: "train-body", "data-asset": "locomotive-right" }, train);
-  const locomotive = el("g", { transform: "translate(-33 -35) scale(.26)" }, body);
-  mountArtwork(locomotiveArt, locomotive, "stage-locomotive");
-  const wheels = Array.from(locomotive.querySelectorAll<SVGGElement>("g.wheel")).map((wheel) => ({
-    node: wheel,
-    base: wheel.getAttribute("transform") ?? "",
-  }));
-  function rotateWheels(angle: number): void {
-    wheels.forEach(({ node, base }) => node.setAttribute("transform", `${base} rotate(${angle})`));
-  }
+  const locomotive = sprite(
+    "/art/3d/steam-locomotive.webp",
+    {
+      x: -45,
+      y: -46,
+      width: 90,
+      height: 48,
+      class: "stage-locomotive",
+      "data-asset": "steam-locomotive",
+      "data-render": "3d",
+    },
+    body,
+  );
   const puffs = [
-    el("circle", { class: "stage-puff", cx: 15, cy: -32, r: 4, fill: "#fff7e6", opacity: 0 }, body),
     el(
       "circle",
-      { class: "stage-puff", cx: 9, cy: -39, r: 3.5, fill: "#fff7e6", opacity: 0 },
+      { class: "stage-puff", cx: -26, cy: -40, r: 4, fill: "#fff7e6", opacity: 0 },
+      body,
+    ),
+    el(
+      "circle",
+      { class: "stage-puff", cx: -29, cy: -47, r: 3.5, fill: "#fff7e6", opacity: 0 },
       body,
     ),
   ];
@@ -250,15 +236,19 @@ export function buildStage(host: HTMLElement): {
         width: W - 3,
         height: 35,
       });
+      const stationWidth = i === 12 ? Math.min(42, W + 10) : W - 3;
+      // The clock marker keeps its 212:240 aspect ratio; anchor the name to
+      // its lower front plate even when a narrow cell constrains the image.
+      const centralHeight = Math.min(44, stationWidth * (240 / 212));
       attrs(names[i]!, {
-        x: x + W / 2,
-        y: yR + 29,
-        "font-size": clamp(Math.round(W * 0.5), 12, 16),
+        x: x + W / 2 + (i === 12 ? stationWidth * 0.09 : 0),
+        y: yR + (i === 12 ? 47 - centralHeight * 0.36 : 29),
+        "font-size": clamp(Math.round(W * 0.5), 12, i === 12 ? 14 : 16),
       });
       attrs(stationArt[i]!, {
-        x: x + 1.5,
+        x: x + (W - stationWidth) / 2,
         y: yR + (i === 12 ? 3 : 12),
-        width: W - 3,
+        width: stationWidth,
         height: i === 12 ? 44 : 33,
       });
       attrs(badges[i]!, { transform: `translate(${x + W / 2} ${yR + 58})` });
@@ -273,8 +263,8 @@ export function buildStage(host: HTMLElement): {
         attrs(h.children[2] as SVGElement, { x: (x0 + x1) / 2, y: yR + 78 });
       }
     }
-    attrs(buffers[0]!, { transform: `translate(-7 ${yR - 13}) scale(.23)` });
-    attrs(buffers[1]!, { transform: `translate(${25 * W - 9} ${yR - 13}) scale(.23)` });
+    attrs(buffers[0]!, { transform: `translate(-4 ${yR})` });
+    attrs(buffers[1]!, { transform: `translate(${25 * W - 4} ${yR})` });
     attrs(veilRect, { width, height });
     attrs(tunnelRim, {
       d: `M-10 ${height}V${height * 0.8}Q-10 -${height * 0.35} ${width / 2} 5Q${width + 10} -${height * 0.35} ${width + 10} ${height * 0.8}V${height}`,
@@ -313,13 +303,16 @@ export function buildStage(host: HTMLElement): {
     world.style.transform = `translateX(${geo.padX - geo.lo * geo.W}px)`;
     const tx = (next.fpos + 0.5) * geo.W;
     positionTrain(tx);
+    locomotive.removeAttribute("transform");
     const face =
       next.face ??
       (next.pos !== oldPos ? Math.sign(next.pos - oldPos) : t !== oldTicket ? dir : oldFace);
-    body.setAttribute("transform", `scale(${(face || 1) * 0.88} 0.88)`);
+    body.setAttribute("transform", `scale(${-(face || 1) * 0.94} 0.94)`);
     oldFace = face || 1;
-    rotateWheels(next.fpos * 70);
     if (next.pos !== oldPos) {
+      locomotive.classList.remove("travel");
+      void locomotive.getBoundingClientRect();
+      locomotive.classList.add("travel");
       puffs.forEach((puff, i) => {
         puff.classList.remove("go");
         void puff.getBoundingClientRect();
@@ -399,7 +392,7 @@ export function buildStage(host: HTMLElement): {
   function positionTrain(tx: number): void {
     const left = geo.lo * geo.W - geo.padX;
     const right = left + width;
-    const visualX = clamp(tx, left + 30, right - 30);
+    const visualX = clamp(tx, left + 44, right - 44);
     train.style.transform = `translate(${visualX}px, ${geo.yR}px)`;
   }
   function reducedMotion(): boolean {
@@ -432,8 +425,8 @@ export function buildStage(host: HTMLElement): {
     const cell = geo.lo + 1 + fraction * (geo.vis - 3);
     const tx = (cell + 0.5) * geo.W;
     positionTrain(tx);
-    body.setAttribute("transform", `scale(${phase < 1 ? 0.88 : -0.88} 0.88)`);
-    rotateWheels(cell * 70);
+    body.setAttribute("transform", `scale(${phase < 1 ? -0.94 : 0.94} 0.94)`);
+    locomotive.setAttribute("transform", `translate(0 ${Math.sin(now / 170) * 0.45})`);
     const label = spellings(48 + Math.round(cell), 1)
       .filter(isSimple)
       .map(noteKo)

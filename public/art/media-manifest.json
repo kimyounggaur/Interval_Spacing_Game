@@ -1,123 +1,709 @@
 {
-  "pack": "Interval Railway Assets v1",
-  "prepared": "2026-11-11",
-  "source_library_file_id": "libfile_7c15e1d81048819189910a22ba352a1e",
-  "purpose": "Approved game artwork; resized and encoded only, never cropped or redrawn.",
+  "pack": "Interval Railway 3D Remaster",
+  "prepared": "2026-12-01",
+  "source_library_file_id": "libfile_fde3_f-72d4ed0e55e4819189fa6d041b3d8603_92460b995f488191a76771d45bb40546",
+  "purpose": "Direct GLB-derived rendered assets, optimized for the same offline game and live theory labels.",
   "raster_count": 7,
+  "sprite_count": 24,
   "svg_count": 64,
-  "total_raster_bytes": 1243468,
+  "total_raster_bytes": 308576,
+  "total_sprite_bytes": 314514,
+  "total_media_bytes": 623090,
   "assets": [
     {
-      "role": "hero",
       "url": "/art/title-hero.webp",
       "width": 1280,
-      "height": 853,
-      "bytes": 215022,
-      "sha256": "1b912c87245dbd8ed618cbdcdac74839bce75d21cc357f91867cc72b8c05aeb7",
-      "source": "Interval_Railway_Assets_v1_20261111/raster/title-hero.png",
-      "source_dimensions": [1536, 1024],
-      "source_sha256": "1e5f5891493402a158ef3f0d6d525fb8fc6d67436a4388db5f814147895d364c",
+      "height": 549,
+      "bytes": 53892,
+      "sha256": "242f8cf564b05bc1e5f60e48f8ff75923e124c8a2b6ee6a5a746178f22c290d7",
       "encoding": {
         "format": "webp",
-        "quality": 78,
+        "quality": 82,
         "crop": false
+      },
+      "role": "hero",
+      "composition": {
+        "sources": [
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/01_Station_Hall.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "6952fa81551bf23e9f2faa5a4ef914f8c20f51da3e8f48cafec8207bd57ea466"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/02_Meadow_Windmill.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "8adc92e3d0c769bece1a3aa5a626d793fd96a4bde186c8c9c918a3248cb619f7"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/03_Village_Clock_Tower.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "8dbfd6c1018a2a10bd65eb8102d4351b27025c83df944d9337c07bd383453444"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/04_Platform/destination_pennant.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "74d9e0ed58e41b92313c69614b8fa8409a9f5a9aa7f87077d44a42806929951f"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/02_Trains/passenger-forest.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "b14920981440f53e1df751d2dcb89ed3612bb81b0643807aef19057f04fd7711"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/01_Popo/popo_default.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "89955c4200882d116096226bd45717d983dce822748653c1b41598d360136d20"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/04_Platform/station_clock.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "a14ae2fa21c2870ed05307c622347eb0e43db248347ad2c8d5ec3d5fd9dd0f70"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/02_Trains/steam-locomotive.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "92c883654756b735a6576c76b7e7df55ba7d5635de4248e1a89923b9177a2a5a"
+          }
+        ],
+        "method": "GLB-derived PNG composition on a custom miniature landscape, authored in prepare-remaster-media.py."
       }
     },
     {
-      "role": "map",
-      "url": "/art/route-map.webp",
-      "width": 1280,
-      "height": 853,
-      "bytes": 311854,
-      "sha256": "55924c0581a101eec718af95e4488240f2b3f90cd5e82f8a87c6431bdc380147",
-      "source": "Interval_Railway_Assets_v1_20261111/raster/route-map.png",
-      "source_dimensions": [1536, 1024],
-      "source_sha256": "b1f1386e7aea72756824a1d4d7d2ed9998a44367cb438a2ba99e0f8217518ce4",
-      "encoding": {
-        "format": "webp",
-        "quality": 78,
-        "crop": false
-      }
-    },
-    {
-      "role": "intro",
       "url": "/art/meadow.webp",
       "width": 1280,
       "height": 549,
-      "bytes": 161832,
-      "sha256": "9d9cf8d2059435d1c4732ac8cdbe03ea481cf972edbd9e6a004d1efd156d3e59",
-      "source": "Interval_Railway_Assets_v1_20261111/raster/meadow.png",
-      "source_dimensions": [1915, 821],
-      "source_sha256": "72c20536f699be67f0163e17befae36429cc4d06ca06b00875113cc9566cbf9e",
+      "bytes": 37710,
+      "sha256": "fbb0b65ddfd42be5a5d3ae5b8cf1bfaaad78e58cadab852202d32e8c124f481a",
       "encoding": {
         "format": "webp",
-        "quality": 78,
+        "quality": 82,
         "crop": false
+      },
+      "role": "intro",
+      "composition": {
+        "sources": [
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/01_Station_Hall.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "6952fa81551bf23e9f2faa5a4ef914f8c20f51da3e8f48cafec8207bd57ea466"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/02_Meadow_Windmill.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "8adc92e3d0c769bece1a3aa5a626d793fd96a4bde186c8c9c918a3248cb619f7"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/03_Village_Clock_Tower.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "8dbfd6c1018a2a10bd65eb8102d4351b27025c83df944d9337c07bd383453444"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/04_Platform/curved_track.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "54659e3d13a128769591e683d7623ee59eef97acb62b97a7c3c791f25b3ebc7c"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/02_Trains/passenger-forest.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "b14920981440f53e1df751d2dcb89ed3612bb81b0643807aef19057f04fd7711"
+          }
+        ],
+        "method": "GLB-derived PNG composition on a custom miniature landscape, authored in prepare-remaster-media.py."
       }
     },
     {
-      "role": "basic",
       "url": "/art/village.webp",
       "width": 1280,
       "height": 549,
-      "bytes": 183554,
-      "sha256": "409ff99d56f6082a09c73572519045d667eac2d94dfdf28d39c50ab1597d2f68",
-      "source": "Interval_Railway_Assets_v1_20261111/raster/village.png",
-      "source_dimensions": [1915, 821],
-      "source_sha256": "555ea4531f7442803a5f8e683827463e61b38eb71334dd0cf3a4fe86b2d548d8",
+      "bytes": 40230,
+      "sha256": "b13e9a6066fa3508a4a4e4cd0cf312b9315f324b7814b2fec8cf506791222a6e",
       "encoding": {
         "format": "webp",
-        "quality": 78,
+        "quality": 82,
         "crop": false
+      },
+      "role": "basic",
+      "composition": {
+        "sources": [
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/01_Station_Hall.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "6952fa81551bf23e9f2faa5a4ef914f8c20f51da3e8f48cafec8207bd57ea466"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/02_Meadow_Windmill.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "8adc92e3d0c769bece1a3aa5a626d793fd96a4bde186c8c9c918a3248cb619f7"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/03_Village_Clock_Tower.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "8dbfd6c1018a2a10bd65eb8102d4351b27025c83df944d9337c07bd383453444"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/02_Trains/passenger-blue.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "7c8f2fb06e62a7e975692b09889ecad1663961719c016bbadf1e7e874b416873"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/04_Platform/station_clock.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "a14ae2fa21c2870ed05307c622347eb0e43db248347ad2c8d5ec3d5fd9dd0f70"
+          }
+        ],
+        "method": "GLB-derived PNG composition on a custom miniature landscape, authored in prepare-remaster-media.py."
       }
     },
     {
-      "role": "full",
       "url": "/art/mountains.webp",
       "width": 1280,
       "height": 549,
-      "bytes": 136022,
-      "sha256": "691fed719557c85e684ce6e1ad6ab15fcb9fdee95f89637e49bdd3bbaaafe819",
-      "source": "Interval_Railway_Assets_v1_20261111/raster/mountains.png",
-      "source_dimensions": [1915, 821],
-      "source_sha256": "cfc018cff465d041e71f191cc3d035479bbdb5bb955b0b6c99793aa77d737cdc",
+      "bytes": 34328,
+      "sha256": "88359a290521f5d94902d2a1b75e6d7424948f782e13fb8d36c8a8f8f0c7d639",
       "encoding": {
         "format": "webp",
-        "quality": 78,
+        "quality": 82,
         "crop": false
+      },
+      "role": "full",
+      "composition": {
+        "sources": [
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/03_Village_Clock_Tower.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "8dbfd6c1018a2a10bd65eb8102d4351b27025c83df944d9337c07bd383453444"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/alpine-pass-diorama.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "cebe41c10b726a98bbb35a3df67202d82e781881d5ce93933b5da6c2f1911410"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/02_Trains/passenger-ochre.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "b2514f70ddeca3146d8c37a8bd4cf6aa5baeeeeb772da4a4e905cc0e2169718b"
+          }
+        ],
+        "method": "GLB-derived PNG composition on a custom miniature landscape, authored in prepare-remaster-media.py."
       }
     },
     {
-      "role": "ear",
       "url": "/art/night-tunnel.webp",
       "width": 1280,
       "height": 549,
-      "bytes": 117420,
-      "sha256": "8e9a7e08e340d522acc505674de39235a614da9125e50d7a49641ab9a179b8ea",
-      "source": "Interval_Railway_Assets_v1_20261111/raster/night-tunnel.png",
-      "source_dimensions": [1915, 821],
-      "source_sha256": "fc20b460c90063af76f98d3e7d02394c396be6d74496b04671d17b01b071e07a",
+      "bytes": 26606,
+      "sha256": "0f768b5a8eaf04f7d03e49ea14f558501f29fa4821be25f54a90539488fc6659",
       "encoding": {
         "format": "webp",
-        "quality": 78,
+        "quality": 82,
         "crop": false
+      },
+      "role": "ear",
+      "composition": {
+        "sources": [
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/04_Night_Tunnel_Portal.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "6ca23f64e10153e0bea64aab9fb05eef05356813336b083889db7056eb92a10d"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/02_Trains/passenger-burgundy.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "9024d3a766f033314ed7ea4438cd58ecee77948c3157fa94e1b7c12dc2044d54"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/04_Platform/tunnel_wall_lantern.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "78de762ecb21088819fb651aaf782ceb28b53df7cc6a600ed8103834b92f8eaf"
+          }
+        ],
+        "method": "GLB-derived PNG composition on a custom miniature landscape, authored in prepare-remaster-media.py."
       }
     },
     {
-      "role": "mixed",
       "url": "/art/sea-bridge.webp",
       "width": 1280,
       "height": 549,
-      "bytes": 117764,
-      "sha256": "96ae7e6d1d4b4f5b78f4d09bdf801b6cb6d9d414e033617a14e89abca6d611a0",
-      "source": "Interval_Railway_Assets_v1_20261111/raster/sea-bridge.png",
-      "source_dimensions": [1915, 821],
-      "source_sha256": "ddd0a352f01e25dc7c12afa0d0744266ac85718d2a4fe4656f703b808d3fd910",
+      "bytes": 37448,
+      "sha256": "c7142e6f7a2c9bdfd02b704b1b3d00f27ce52fd1485ab0fd0827d66aebd64022",
       "encoding": {
         "format": "webp",
-        "quality": 78,
+        "quality": 82,
         "crop": false
+      },
+      "role": "mixed",
+      "composition": {
+        "sources": [
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/05_Sea_Railway_Viaduct.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "95dc3b33affc577fc4109e1cf893c74460fbc81d6a50c17cf3ea89974568773b"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/06_Coastal_Lighthouse.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "6375a5591844a9c5009269c1831fe243a1a5ab75b19757c5e0d2ef255f4a4e16"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/02_Trains/passenger-charcoal.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "749f4d0ecf77f66f877a1f2eea07b84f014f97fffa324472fb24b63cdaca536b"
+          }
+        ],
+        "method": "GLB-derived PNG composition on a custom miniature landscape, authored in prepare-remaster-media.py."
       }
+    },
+    {
+      "url": "/art/route-map.webp",
+      "width": 1280,
+      "height": 853,
+      "bytes": 78362,
+      "sha256": "cd0fa2e322ac72d65818760c9c9336a574f24369d0f2b09e3a8b137475f5a775",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": false
+      },
+      "role": "map",
+      "composition": {
+        "sources": [
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/01_Station_Hall.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "6952fa81551bf23e9f2faa5a4ef914f8c20f51da3e8f48cafec8207bd57ea466"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/02_Meadow_Windmill.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "8adc92e3d0c769bece1a3aa5a626d793fd96a4bde186c8c9c918a3248cb619f7"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/03_Village_Clock_Tower.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "8dbfd6c1018a2a10bd65eb8102d4351b27025c83df944d9337c07bd383453444"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/04_Night_Tunnel_Portal.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "6ca23f64e10153e0bea64aab9fb05eef05356813336b083889db7056eb92a10d"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/05_Sea_Railway_Viaduct.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "95dc3b33affc577fc4109e1cf893c74460fbc81d6a50c17cf3ea89974568773b"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/06_Coastal_Lighthouse.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "6375a5591844a9c5009269c1831fe243a1a5ab75b19757c5e0d2ef255f4a4e16"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/03_Stations/alpine-pass-diorama.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "cebe41c10b726a98bbb35a3df67202d82e781881d5ce93933b5da6c2f1911410"
+          },
+          {
+            "source": "Interval_Railway_3D_Assets/04_Platform/straight_track.png",
+            "source_dimensions": [1024, 1024],
+            "source_sha256": "75553b1035f8f69f6f3f67dd484be6947dd13c4eeb83e6e1fa6142023965324c"
+          }
+        ],
+        "method": "GLB-derived PNG composition on a custom miniature landscape, authored in prepare-remaster-media.py."
+      }
+    }
+  ],
+  "sprites": [
+    {
+      "url": "/art/3d/popo-default.webp",
+      "width": 216,
+      "height": 400,
+      "bytes": 18356,
+      "sha256": "a30f430ed34f204361349e6b9dfb9ea58dea73a37ec5db018f1a3ad7104798d7",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "popo-default",
+      "source": "Interval_Railway_3D_Assets/01_Popo/popo_default.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "89955c4200882d116096226bd45717d983dce822748653c1b41598d360136d20"
+    },
+    {
+      "url": "/art/3d/popo-happy.webp",
+      "width": 275,
+      "height": 400,
+      "bytes": 19236,
+      "sha256": "53bc4f6f33075e9b89a4cdeaa07c2659a2d1c73324ddc8c6c888356ef9aabb92",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "popo-happy",
+      "source": "Interval_Railway_3D_Assets/01_Popo/popo_happy.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "a545a6de8d729583b4eb98f1ceb63548b3d46cbadac24a81894d47eee52d5436"
+    },
+    {
+      "url": "/art/3d/popo-curious.webp",
+      "width": 203,
+      "height": 400,
+      "bytes": 17704,
+      "sha256": "015b4572a86a70fed7aea8b3aded71a56d2ff1d80c3b6c2c4b8d1aa70349b32b",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "popo-curious",
+      "source": "Interval_Railway_3D_Assets/01_Popo/popo_curious.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "a74bde2a181486fa77132a905d524e89fe27e60c6809e71c9de03da4c8e271e5"
+    },
+    {
+      "url": "/art/3d/popo-counting.webp",
+      "width": 248,
+      "height": 400,
+      "bytes": 20436,
+      "sha256": "e3fc45ed77afef0812f86971844e793e118c4aede70c71175b7703b09453a788",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "popo-counting",
+      "source": "Interval_Railway_3D_Assets/01_Popo/popo_counting.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "bbb2dcc50b30a51be752c6df6df78ca1dc46bfd30b0da02492cc3ecc3a06f6c6"
+    },
+    {
+      "url": "/art/3d/steam-locomotive.webp",
+      "width": 420,
+      "height": 261,
+      "bytes": 28846,
+      "sha256": "37db687f7d5364dda823ed1b92eff1d71ecbb3d84a64ecad5448b4c75f546525",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "steam-locomotive",
+      "source": "Interval_Railway_3D_Assets/02_Trains/steam-locomotive.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "92c883654756b735a6576c76b7e7df55ba7d5635de4248e1a89923b9177a2a5a"
+    },
+    {
+      "url": "/art/3d/station-central.webp",
+      "width": 212,
+      "height": 240,
+      "bytes": 11248,
+      "sha256": "6767daf2c0638ccd4c42657582940e598dc396578f2a4b7e1ba5e19bb9f81e07",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true,
+        "neutralized_labels": true
+      },
+      "role": "station-central",
+      "source": "Interval_Railway_3D_Assets/03_Stations/central-c-clock-marker.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "775bb74458506b23142f50940c1af4df5c5e19ce612e06043ec43e8b048362c9",
+      "adaptation": "Fixed note lettering removed from derived GLB geometry before rendering, for live theory labels.",
+      "source_glb": "Interval_Railway_3D_Assets/03_Stations/central-c-clock-marker.glb",
+      "source_glb_sha256": "23b083df85d230177adb57f146c18f03cb96b2ee3299300d30f5fa80e8c04ea1"
+    },
+    {
+      "url": "/art/3d/station-natural.webp",
+      "width": 133,
+      "height": 160,
+      "bytes": 5548,
+      "sha256": "0b1eaec05e3a4c27260da2e942e15382cf2cddd6f940115c01590a18507ce0e5",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true,
+        "neutralized_labels": true
+      },
+      "role": "station-natural",
+      "source": "Interval_Railway_3D_Assets/04_Platform/natural_note_marker.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "8764b0fcc373b8be975f9edda3af73121f9d34c93692c0b38eec9700dd206211",
+      "adaptation": "Fixed note lettering removed from derived GLB geometry before rendering, for live theory labels.",
+      "source_glb": "Interval_Railway_3D_Assets/04_Platform/natural_note_marker.glb",
+      "source_glb_sha256": "a3e3f1fd1d884ee28f83afcea0f66e1b8afeb026104b014371c40524944db5c7"
+    },
+    {
+      "url": "/art/3d/tunnel.webp",
+      "width": 180,
+      "height": 164,
+      "bytes": 9610,
+      "sha256": "853587d49d9c75454ea1b2074c3553c043cc67f1448fd97ce7651a523a8a29ac",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "tunnel",
+      "source": "Interval_Railway_3D_Assets/03_Stations/04_Night_Tunnel_Portal.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "6ca23f64e10153e0bea64aab9fb05eef05356813336b083889db7056eb92a10d"
+    },
+    {
+      "url": "/art/3d/destination-pennant.webp",
+      "width": 95,
+      "height": 150,
+      "bytes": 4094,
+      "sha256": "fe15cae0ec78f2891166bab702dc55a45d902e508e5db50cdf837fd86ef049a8",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "destination-pennant",
+      "source": "Interval_Railway_3D_Assets/04_Platform/destination_pennant.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "74d9e0ed58e41b92313c69614b8fa8409a9f5a9aa7f87077d44a42806929951f"
+    },
+    {
+      "url": "/art/3d/rail-buffer-stop.webp",
+      "width": 170,
+      "height": 133,
+      "bytes": 8070,
+      "sha256": "ffd4939e71982411034524e8223e09c62164a92b48985b525e50aabd8e981a7f",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "rail-buffer-stop",
+      "source": "Interval_Railway_3D_Assets/04_Platform/rail_buffer_stop.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "fe0a159d30375d2a1d26c86a2833578280ff79907b9516f2567fcc9fb7f7b991"
+    },
+    {
+      "url": "/art/3d/route-intro.webp",
+      "width": 148,
+      "height": 150,
+      "bytes": 8430,
+      "sha256": "07f945fee272716105a58f18a52011fec13e6442b7b96a58f05f1d23d5ab4f3f",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "route-intro",
+      "source": "Interval_Railway_3D_Assets/06_Route_Tokens/route_meadow.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "b540b9e6b0d6b3f286cdf0570f6e62d6d65b2d91cb00370d1fb352a4b4b59cc0"
+    },
+    {
+      "url": "/art/3d/route-basic.webp",
+      "width": 148,
+      "height": 150,
+      "bytes": 8758,
+      "sha256": "0c48a8e909a524bf060e57efb2108747ecb6252fe6f1ac9d3d27760ae4720f0c",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "route-basic",
+      "source": "Interval_Railway_3D_Assets/06_Route_Tokens/route_village.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "e103096b119d59217f22a0db969cf7e612f4477b568636cc6f6d948effdfdc6d"
+    },
+    {
+      "url": "/art/3d/route-full.webp",
+      "width": 148,
+      "height": 150,
+      "bytes": 7586,
+      "sha256": "70b4990f5e19bdb1a0d9688b1307143ee2863087e81048cd3f00b98288501c5f",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "route-full",
+      "source": "Interval_Railway_3D_Assets/06_Route_Tokens/route_summit.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "e3959ddf9fed918492fae2ca2d1b039135edbd3f4eaed717e225e1a4461b15dc"
+    },
+    {
+      "url": "/art/3d/route-ear.webp",
+      "width": 148,
+      "height": 150,
+      "bytes": 8034,
+      "sha256": "ddc59cabecb9e7ded9d6b84b99e7fb8f7bd5db1f525f82638c2ef16a39895bbd",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "route-ear",
+      "source": "Interval_Railway_3D_Assets/06_Route_Tokens/route_midnight.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "b9c631303c2b989d7859ff0c4042bb2a0fd2405eec868e3ef1c8a7cf272108e3"
+    },
+    {
+      "url": "/art/3d/route-mixed.webp",
+      "width": 148,
+      "height": 150,
+      "bytes": 8688,
+      "sha256": "13e32f54885f3acbb427ae74b5fee2e02fa3684ec529763f5bc08608b6a4ce62",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "route-mixed",
+      "source": "Interval_Railway_3D_Assets/06_Route_Tokens/route_coast.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "434bd203abeebc784f1701fb2b98074fc0603841a782520cfa1972cdd8c3b9fb"
+    },
+    {
+      "url": "/art/3d/ticket-degree.webp",
+      "width": 360,
+      "height": 195,
+      "bytes": 18166,
+      "sha256": "92942f99161319f8d502c557642037445875f7de84077ef069210d91b4e21f49",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "ticket-degree",
+      "source": "Interval_Railway_3D_Assets/05_Learning/ticket_degree.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "80ffb371796e14940cbacd71aaa2fb9fdefa8c1ef4d67585ee36b6ee3a833e47"
+    },
+    {
+      "url": "/art/3d/ticket-read.webp",
+      "width": 360,
+      "height": 195,
+      "bytes": 18266,
+      "sha256": "82aff003614ca86a51ffc1206994c9573d4820c1bab5401e9f6b1e901a7cc258",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "ticket-read",
+      "source": "Interval_Railway_3D_Assets/05_Learning/ticket_read.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "897d73cad93ede0d0931c0eb0eb262459b27a5fe9c4e167c43fa7a9ed2b87fa3"
+    },
+    {
+      "url": "/art/3d/ticket-make.webp",
+      "width": 360,
+      "height": 195,
+      "bytes": 18006,
+      "sha256": "2398fbc886e43dcfa87cd31c9ec48bfd0975b8adb1149f6d134d3f9cfa5584ee",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "ticket-make",
+      "source": "Interval_Railway_3D_Assets/05_Learning/ticket_make.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "71368e928ebcb96f1cbb9e6f61f210a8036145f534cd7bd3402709578ca3f0d9"
+    },
+    {
+      "url": "/art/3d/ticket-ear.webp",
+      "width": 360,
+      "height": 195,
+      "bytes": 17978,
+      "sha256": "1163b121a3bde821880db9fb188b64ce6a503edf01130c099ae7bd4f811ffb75",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "ticket-ear",
+      "source": "Interval_Railway_3D_Assets/05_Learning/ticket_ear.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "75418d50ef2f170216a12c3b429cff95f32a1f749f0b3330e27bae7da2998656"
+    },
+    {
+      "url": "/art/3d/ticket-semitone.webp",
+      "width": 360,
+      "height": 195,
+      "bytes": 17824,
+      "sha256": "aa845867aa58f4c0d744d366dcfa9f35c3b1d1c3ba4767ae42ca50bc4aba2900",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "ticket-semitone",
+      "source": "Interval_Railway_3D_Assets/05_Learning/ticket_semitone.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "2dfbaa51277971fbe8c666698b074da1c69bc2b40384d557d95eae2fbd90ca44"
+    },
+    {
+      "url": "/art/3d/notebook.webp",
+      "width": 226,
+      "height": 240,
+      "bytes": 14336,
+      "sha256": "bd257bea24a688b13d924d3aa98379ca78a294606b6e343c2c36be44707cfe78",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "notebook",
+      "source": "Interval_Railway_3D_Assets/05_Learning/interval_notebook.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "db80142930a759fc8c7270dacb7c8bb7c75cd244bb3759caadeb985ac4c544ff"
+    },
+    {
+      "url": "/art/3d/ruler.webp",
+      "width": 400,
+      "height": 173,
+      "bytes": 12966,
+      "sha256": "72371df2b68a2b860b68aa67dcd7453bbfaab72f2b8c408224973b73aebc56c9",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "ruler",
+      "source": "Interval_Railway_3D_Assets/05_Learning/interval_ruler.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "38b74ad76a03f8875668dfd2c42bc5f29abfde0ef679258e326a3454ec6f4294"
+    },
+    {
+      "url": "/art/3d/stamp-full.webp",
+      "width": 109,
+      "height": 180,
+      "bytes": 6130,
+      "sha256": "f8ae08b7b59d38c10cabc6f9a5bdb95e0764146a563fa43cc01c3880718e377d",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "stamp-full",
+      "source": "Interval_Railway_3D_Assets/05_Learning/mastery_stamp_full.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "e5b0c99fc533553365a9bc8e38ace68ffbde3ef21aeeacd2f160988d93d5a204"
+    },
+    {
+      "url": "/art/3d/stamp-half.webp",
+      "width": 109,
+      "height": 180,
+      "bytes": 6198,
+      "sha256": "fdd841be2c5de712ca272ab508759c810bc3302f60336dbb273569ac05da923f",
+      "encoding": {
+        "format": "webp",
+        "quality": 82,
+        "crop": true
+      },
+      "role": "stamp-half",
+      "source": "Interval_Railway_3D_Assets/05_Learning/mastery_stamp_half.png",
+      "source_dimensions": [1024, 1024],
+      "source_sha256": "750a1704685a827abdbf4bc16d52803d1679d537e4f66d121898a0d867f3a805"
     }
   ]
 }
