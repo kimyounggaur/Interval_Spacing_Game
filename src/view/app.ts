@@ -12,10 +12,11 @@ import {
 import type { GameState, Route, Ticket } from "../game/types";
 import type { AudioState } from "../audio/engine";
 import { buildStage } from "./stage";
-import { popoSvg, svgIcon, railSvg, railAssetUrl } from "./assets";
+import { popoSvg, svgIcon, railSvg, railAssetUrl, renderedArt } from "./assets";
 import { ART } from "../assets/railway/art";
 import { installRulebook, rulebookButton } from "./rulebook";
 import "./rulebook.css";
+import "./remaster.css";
 
 const esc = (value: string): string =>
   value.replace(
@@ -48,7 +49,7 @@ export function createView(root: HTMLElement) {
 
   root.innerHTML = `<div id="screen" class="shell" data-screen="title" data-railway="true"><div id="pages"></div><section id="run" class="run" aria-label="기차 운전" hidden>
     <header class="hud"><span id="hud-title" class="hud-title"></span><div id="hud-dots" class="hud-dots" aria-label="승차권 진행"></div><button data-action="sound" id="sound-chip" class="sound-chip">소리 켜기</button>${rulebookButton()}${icon("pause", "일시정지", "pause")}</header>
-    <section id="ticket" class="ticket" aria-label="승차권"><div class="ticket-stripe"></div><div class="ticket-main"><span id="ticket-kind" class="ticket-kind"></span><strong id="ticket-title" class="ticket-title"></strong><span id="ticket-sub" class="ticket-sub"></span></div><div class="ticket-stub"><small>출발</small><b id="ticket-from"></b></div></section>
+    <section id="ticket" class="ticket" aria-label="승차권"><div class="ticket-stripe">${renderedArt("ticket-degree", "ticket-model")}</div><div class="ticket-main"><span id="ticket-kind" class="ticket-kind"></span><strong id="ticket-title" class="ticket-title"></strong><span id="ticket-sub" class="ticket-sub"></span></div><div class="ticket-stub"><small>출발</small><b id="ticket-from"></b></div></section>
     <div id="run-stage-slot" class="stage-slot"><div id="stage"></div><div id="ear-panel" class="ear-panel" hidden><div id="ear-direction" class="ear-direction"><p>두 번째 음은 어떻게 움직였나요?</p><div class="row">${btn("direction-up", "위로 ↑", "primary")}${btn("direction-down", "아래로 ↓", "outline")}</div></div><div id="ear-choices" class="ear-choices"></div></div></div>
     <div id="readout" class="readout"></div><div id="controls" class="controls"><button data-control="0" aria-label="한 칸 아래로">◀</button><button data-control="1">도착!</button><button data-control="2" aria-label="한 칸 위로">▶</button></div>
     <div class="subrow"><button data-action="assist" id="assist">세기 도움 켜짐</button><button data-action="replay" id="replay">출발음 듣기</button><button data-action="next" id="next" class="next" hidden>다음 승차권 →</button></div></section></div>
@@ -133,6 +134,12 @@ export function createView(root: HTMLElement) {
         `${state.run.results.length}/${state.run.plan.length}장 도착`,
       );
       el("ticket").dataset.kind = t.kind;
+      const ticketArt = el("ticket").querySelector<HTMLImageElement>(".ticket-model")!;
+      const ticketArtUrl = `/art/3d/ticket-${t.kind}.webp`;
+      if (ticketArt.getAttribute("src") !== ticketArtUrl) {
+        ticketArt.src = ticketArtUrl;
+        ticketArt.dataset.asset = `ticket-${t.kind}`;
+      }
       el("ticket").style.setProperty(
         "--ticket-frame",
         `url("${railAssetUrl(`ticket-${t.kind === "semitone" ? "make" : t.kind}`, true)}")`,
@@ -296,7 +303,7 @@ function screenTemplate(state: GameState): string {
   if (state.screen === "settings")
     return `<section class="page settings">${head("여행 설정")}<div class="panel stack"><div class="setting"><label for="volume">소리 크기</label><input id="volume" data-setting="volume" aria-label="소리 크기" type="range" min="0" max="1" step="0.05"></div>${(["muted", "vibration", "assist"] as const).map((key, i) => `<div class="setting"><label for="${key}">${["음소거", "진동", "세기 도움 기본값"][i]}</label><input id="${key}" data-setting="${key}" type="checkbox"></div>`).join("")}<div class="setting"><label for="motion">화면 움직임</label><select id="motion" data-setting="motion"><option value="system">기기 설정 따르기</option><option value="reduced">동작 줄이기</option><option value="full">모두 보기</option></select></div>${btn("sound-test", "소리 확인하기", "secondary")}${btn("tutorial", "포포와 운전 연습 다시 하기")}${btn("reset-confirm", "저장 데이터 초기화", "outline danger")}<p id="offline" class="notice"></p><p class="small muted">개인정보를 수집하지 않아요. 진행 상황은 이 브라우저에 저장돼요.</p></div></section>`;
   if (state.screen === "notebook")
-    return `<section class="page">${head("음정 수첩")}<div class="notice" style="margin-bottom:16px">도수는 글자 수, 반음은 구간 수예요.<br>같은 반음 수에도 철자가 다르면 이름이 달라져요.</div><div class="notebook-wrap"><table class="notebook"><thead><tr><th>반음</th><th>도수 · 이름</th><th>읽기</th><th>만들기</th><th>듣기</th><th>소리</th></tr></thead><tbody>${Array.from(
+    return `<section class="page">${head("음정 수첩")}<div class="notebook-intro">${renderedArt("notebook", "notebook-cover")}<div class="notice">도수는 글자 수, 반음은 구간 수예요.<br>같은 반음 수에도 철자가 다르면 이름이 달라져요.</div></div><div class="notebook-wrap"><table class="notebook"><thead><tr><th>반음</th><th>도수 · 이름</th><th>읽기</th><th>만들기</th><th>듣기</th><th>소리</th></tr></thead><tbody>${Array.from(
       { length: 12 },
       (_, i) => {
         const ivs = commonBySemis(i + 1);
@@ -348,7 +355,7 @@ function readout(state: GameState): string {
 }
 function modalTemplate(state: GameState): string {
   if (state.modal === "ruler")
-    return `<h2 id="modal-title">이 승차권의 음정 자</h2><p>${esc(rulerFor(state.ticket!))}</p><p class="small muted">음정 자를 쓰면 이번 승차권은 ◐ 스탬프예요.</p>${btn("close", "운전으로 돌아가기", "primary")}`;
+    return `<h2 id="modal-title">이 승차권의 음정 자</h2>${renderedArt("ruler", "ruler-art")}<p>${esc(rulerFor(state.ticket!))}</p><p class="small muted">음정 자를 쓰면 이번 승차권은 ◐ 스탬프예요.</p>${btn("close", "운전으로 돌아가기", "primary")}`;
   if (state.modal === "reset")
     return `<h2 id="modal-title">처음부터 다시 여행할까요?</h2><p>이 브라우저에 저장된 별, 스탬프, 운행 기록이 초기화돼요.</p><div class="row">${btn("close", "돌아가기")}${btn("reset", "초기화하기", "secondary")}</div>`;
   if (state.modal === "sound-check")

@@ -182,10 +182,11 @@
   position: absolute;
   right: 10px;
   top: 32px;
-  width: 54px;
+  width: 48px;
   pointer-events: none;
   opacity: 0.92;
 }
+.drive-stage .stage-popover img,
 .drive-stage .stage-popover svg {
   display: block;
   width: 100%;
@@ -256,5 +257,24 @@
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) #ticket {
     animation: none !important;
+  }
+}
+
+.drive-stage .stage-locomotive {
+  filter: drop-shadow(0 3px 1px #263e3e35);
+}
+.drive-stage .stage-locomotive.travel {
+  animation: stage-travel 240ms ease-out;
+}
+.drive-stage .station-art {
+  filter: drop-shadow(0 2px 1px #283c3529);
+}
+@keyframes stage-travel {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-1px);
   }
 }

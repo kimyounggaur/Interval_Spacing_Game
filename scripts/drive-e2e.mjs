@@ -25,11 +25,26 @@ const routeArtwork = {
   ear: "/art/night-tunnel.webp",
   mixed: "/art/sea-bridge.webp",
 };
-const artworkPaths = [
-  "/art/title-hero.webp",
-  "/art/route-map.webp",
-  ...Object.values(routeArtwork),
-];
+const scenePaths = ["/art/title-hero.webp", "/art/route-map.webp", ...Object.values(routeArtwork)];
+const spritePaths = [
+  "popo-default",
+  "popo-happy",
+  "popo-curious",
+  "popo-counting",
+  "steam-locomotive",
+  "station-central",
+  "station-natural",
+  "tunnel",
+  "destination-pennant",
+  "rail-buffer-stop",
+  ...routeIds.map((id) => `route-${id}`),
+  ...["degree", "read", "make", "ear", "semitone"].map((kind) => `ticket-${kind}`),
+  "notebook",
+  "ruler",
+  "stamp-full",
+  "stamp-half",
+].map((name) => `/art/3d/${name}.webp`);
+const artworkPaths = [...scenePaths, ...spritePaths];
 const spellingFixture = {
   kind: "make",
   start: 12,
@@ -154,7 +169,7 @@ async function decodeArtwork(page) {
       }),
     );
   }, artworkPaths);
-  assert.equal(decoded.length, 7);
+  assert.equal(decoded.length, artworkPaths.length);
   for (const art of decoded) {
     assert.ok(art.sameOrigin, `${art.path} must stay on the game origin`);
     assert.equal(art.status, 200, `${art.path} response`);
@@ -587,10 +602,10 @@ const remasterScenarios = {
     for (const route of routeIds) {
       const card = page.locator(`.route[data-route="${route}"]`);
       assert.equal(await card.count(), 1, `${route} route card`);
-      assert.ok(
-        (await card.locator(`[data-asset="route-${route}"] path`).count()) > 0,
-        `${route} uses its imported route token`,
-      );
+      const token = card.locator(`img[data-asset="route-${route}"]`);
+      assert.equal(await token.count(), 1, `${route} uses its 3D route token`);
+      assert.equal(await token.getAttribute("src"), `/art/3d/route-${route}.webp`);
+      assert.equal(await token.getAttribute("alt"), "", "route name remains in the button label");
     }
     for (const route of routeIds) {
       await action(page, `start-${route}`);
@@ -604,15 +619,40 @@ const remasterScenarios = {
         ).includes(routeArtwork[route]),
         `${route} uses its approved stage background`,
       );
-      const locomotive = page.locator('#train [data-asset="locomotive-right"]');
+      const locomotive = page.locator('#train image[data-asset="steam-locomotive"]');
       assert.equal(await locomotive.count(), 1);
-      assert.ok((await locomotive.locator("path").count()) >= 15, "imported locomotive geometry");
-      assert.equal(await locomotive.locator(".wheel").count(), 3, "three imported train wheels");
-      assert.equal(
-        await locomotive.locator('[id*="locomotive-right-hatch"]').count(),
-        1,
-        "imported locomotive definitions survive namespacing",
+      assert.equal(await locomotive.getAttribute("href"), "/art/3d/steam-locomotive.webp");
+      assert.equal(await locomotive.getAttribute("data-render"), "3d");
+      assert.equal(await page.locator("#stage image.station-art").count(), 25);
+      const labels = await page.locator("#stage .station-name").allTextContents();
+      assert.equal(labels[12], "도", "central station uses the theory-driven C label");
+      assert.deepEqual(
+        [...new Set(labels.filter(Boolean))],
+        ["도", "레", "미", "파", "솔", "라", "시"],
+        "one blank station sprite serves all seven natural-note labels",
       );
+      const stationSprites = await page.locator("#stage image.station-art").evaluateAll((images) =>
+        images.map((image) => ({
+          name: image.getAttribute("data-asset"),
+          href: image.getAttribute("href"),
+        })),
+      );
+      assert.ok(
+        stationSprites.every(
+          ({ name, href }) => href === `/art/3d/${name === "tunnel-black" ? "tunnel" : name}.webp`,
+        ),
+      );
+      const current = await ticket(page);
+      if (current.kind !== "ear") {
+        await page.keyboard.press("ArrowRight");
+        const right = await page.locator("#train-body").getAttribute("transform");
+        await page.keyboard.press("ArrowLeft");
+        const left = await page.locator("#train-body").getAttribute("transform");
+        assert.equal(right, "scale(-0.94 0.94)", "rightward travel mirrors the left-facing source");
+        assert.equal(left, "scale(0.94 0.94)", "leftward travel restores the source orientation");
+      }
+      const ticketModel = page.locator("#ticket img.ticket-model");
+      assert.equal(await ticketModel.getAttribute("src"), `/art/3d/ticket-${current.kind}.webp`);
       await action(page, "pause");
       await action(page, "routes");
     }
@@ -639,7 +679,24 @@ const remasterScenarios = {
       ).includes(routeArtwork.intro),
       "offline reload retains the meadow artwork",
     );
-    assert.equal(await page.locator('#train [data-asset="locomotive-right"]').count(), 1);
+    assert.equal(await page.locator('#train image[data-asset="steam-locomotive"]').count(), 1);
+    await solve(page);
+    await action(page, "next");
+    await page.locator('img[data-asset="popo-default"]').first().waitFor({ state: "attached" });
+    const visibleImages = await page.locator('img[src^="/art/3d/"]').evaluateAll((images) =>
+      images
+        .filter((image) => image.getBoundingClientRect().height)
+        .map((image) => ({
+          src: image.getAttribute("src"),
+          complete: image.complete,
+          width: image.naturalWidth,
+        })),
+    );
+    assert.ok(visibleImages.length > 0);
+    assert.ok(
+      visibleImages.every((image) => image.complete && image.width > 0),
+      "offline progression retains loaded 3D character and ticket images",
+    );
   },
 };
 async function tutorial({ page }) {

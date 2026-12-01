@@ -33,9 +33,16 @@ const worker = readFileSync("dist/sw.js", "utf8");
 assert.doesNotMatch(worker, /__BUILD_ID__/, "Cache version must match this build");
 
 const manifest = JSON.parse(readFileSync("dist/art/media-manifest.json", "utf8"));
+assert.equal(
+  manifest.source_library_file_id,
+  "libfile_fde3_f-72d4ed0e55e4819189fa6d041b3d8603_92460b995f488191a76771d45bb40546",
+  "The remaster must use this project's approved 3D asset pack",
+);
 assert.equal(manifest.raster_count, 7, "All seven approved illustrations must ship");
 assert.equal(manifest.svg_count, 64, "Editable source components must be retained");
 assert.equal(manifest.assets.length, 7, "Media manifest must describe exactly seven illustrations");
+assert.equal(manifest.sprite_count, 24, "All remastered component sprites must ship");
+assert.equal(manifest.sprites.length, 24, "Media manifest must describe all remastered sprites");
 assert.equal(
   readdirSync("src/assets/railway/vector").filter((file) => file.endsWith(".svg")).length,
   64,
@@ -69,17 +76,38 @@ const readWebpSize = (buffer) => {
   }
   throw new Error("WebP dimensions not found");
 };
-let mediaBytes = 0;
-for (const name of expectedArt) {
-  const url = `/art/${name}.webp`;
-  const entry = manifest.assets.find((asset) => asset.url === url);
-  assert.ok(entry, `${url} missing in media manifest`);
-  assert.equal(
-    entry.source,
-    `Interval_Railway_Assets_v1_20261111/raster/${name}.png`,
-    `${url} must retain its approved source provenance`,
+const expectedSprites = [
+  "popo-default",
+  "popo-happy",
+  "popo-curious",
+  "popo-counting",
+  "steam-locomotive",
+  "station-central",
+  "station-natural",
+  "tunnel",
+  "destination-pennant",
+  "rail-buffer-stop",
+  ...["intro", "basic", "full", "ear", "mixed"].map((route) => `route-${route}`),
+  ...["degree", "read", "make", "ear", "semitone"].map((kind) => `ticket-${kind}`),
+  "notebook",
+  "ruler",
+  "stamp-full",
+  "stamp-half",
+];
+const provenance = (source, url) => {
+  assert.match(
+    source.source,
+    /^Interval_Railway_3D_Assets\/[\w /.-]+\.png$/,
+    `${url} must trace to an approved GLB-derived render`,
   );
-  assert.match(entry.source_sha256, /^[a-f0-9]{64}$/, `${url} needs a source digest`);
+  assert.match(source.source_sha256, /^[a-f0-9]{64}$/, `${url} needs a source digest`);
+  assert.deepEqual(source.source_dimensions, [1024, 1024], `${url} source dimensions`);
+};
+const urls = new Set();
+function verifyMedia(entry) {
+  const { url } = entry;
+  assert.ok(!urls.has(url), `${url} appears more than once in the manifest`);
+  urls.add(url);
   assert.ok(worker.includes(`"${url}"`), `${url} must be precached`);
   assert.ok(html.includes(url), `${url} must be consumed by the application`);
   const buffer = readFileSync(`dist${url}`);
@@ -89,15 +117,51 @@ for (const name of expectedArt) {
     entry.sha256,
     `${url} hash differs`,
   );
-  const size = readWebpSize(buffer);
-  assert.deepEqual(size, [entry.width, entry.height], `${url} dimensions differ`);
-  assert.ok(size[0] >= 1080, `${url} too small for the approved visual treatment`);
-  assert.equal(entry.encoding.crop, false, "Artwork must not be cropped in the source conversion");
-  mediaBytes += buffer.length;
+  assert.deepEqual(readWebpSize(buffer), [entry.width, entry.height], `${url} dimensions differ`);
+  assert.equal(entry.encoding.format, "webp");
+  return buffer.length;
 }
-assert.equal(mediaBytes, manifest.total_raster_bytes, "Media total differs from manifest");
+let sceneBytes = 0;
+for (const name of expectedArt) {
+  const url = `/art/${name}.webp`;
+  const entry = manifest.assets.find((asset) => asset.url === url);
+  assert.ok(entry, `${url} missing in media manifest`);
+  assert.ok(entry.composition?.sources?.length > 0, `${url} needs source-model provenance`);
+  for (const source of entry.composition.sources) provenance(source, url);
+  assert.ok(entry.width >= 1080, `${url} too small for the remastered scene`);
+  assert.equal(entry.encoding.crop, false, "Complete scene composition must ship");
+  sceneBytes += verifyMedia(entry);
+}
+let spriteBytes = 0;
+for (const name of expectedSprites) {
+  const url = `/art/3d/${name}.webp`;
+  const entry = manifest.sprites.find((sprite) => sprite.url === url);
+  assert.ok(entry, `${url} missing in media manifest`);
+  provenance(entry, url);
+  assert.equal(entry.encoding.crop, true, "Sprites trim only the transparent canvas");
+  assert.ok(entry.width > 48 && entry.height > 48, `${url} must retain usable image resolution`);
+  if (name === "station-central" || name === "station-natural") {
+    assert.equal(
+      entry.encoding.neutralized_labels,
+      true,
+      "Reusable station images must leave note labels to the theory-driven UI",
+    );
+    assert.match(
+      entry.source_glb_sha256,
+      /^[a-f0-9]{64}$/,
+      "Adapted station render needs its source model digest",
+    );
+  }
+  spriteBytes += verifyMedia(entry);
+}
+assert.equal(sceneBytes, manifest.total_raster_bytes, "Scene total differs from manifest");
+assert.equal(spriteBytes, manifest.total_sprite_bytes, "Sprite total differs from manifest");
+const mediaBytes = sceneBytes + spriteBytes;
+assert.equal(mediaBytes, manifest.total_media_bytes, "Media total differs from manifest");
 const shellBytes =
-  bytes + requiredShell.reduce((total, file) => total + statSync(`dist/${file}`).size, 0);
+  bytes +
+  requiredShell.reduce((total, file) => total + statSync(`dist/${file}`).size, 0) +
+  statSync("dist/art/media-manifest.json").size;
 const offlineBytes = shellBytes + mediaBytes;
 assert.ok(
   offlineBytes <= 1.5 * 1024 * 1024,
@@ -157,5 +221,5 @@ for (const name of illustrations)
   assert.equal(sandbox.result[name], readFileSync(`src/assets/rulebook/${name}`, "utf8"), name);
 
 console.log(
-  `bundle PASS: HTML ${bytes} bytes, gzip ${gzipBytes}; media ${mediaBytes}; full offline payload ${offlineBytes} bytes; 7 self-hosted illustrations`,
+  `bundle PASS: HTML ${bytes} bytes, gzip ${gzipBytes}; media ${mediaBytes}; full offline payload ${offlineBytes} bytes; 7 scenes and 24 remastered sprites`,
 );
